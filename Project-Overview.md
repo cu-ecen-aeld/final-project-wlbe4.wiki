@@ -18,22 +18,23 @@ graph TD;
 The target build system for this project will be [buildroot](https://buildroot.org/)
 
 # Hardware Platform
-The [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) will be used for this project.  
+The [Raspberry Pi 4 Model B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) will be used for this project.  
+It will be provided by my work place.    
 The distance sensor used is [ToF1020](https://www.mikrocontroller.net/attachment/618619/TOF10120___-1.pdf) which RasPi will access via it's I2C port.  
 
 # Open Source Projects Used
-* [WiringPi](https://github.com/WiringPi/WiringPi)
 * [i2c-tools](https://github.com/mozilla-b2g/i2c-tools)
-* [libasound2](https://github.com/pop-os/libasound2)
+* [alsa-lib](https://www.alsa-project.org/files/pub/lib)
+* [alsa-utils](https://www.alsa-project.org/files/pub/utils)
 
 # Previously Discussed Content
 The aesdchar kernel driver will be the basis of the ToF1020 driver.  
 The ToF1020 driver will only implement the read function to return the distance value to the user.  
 
 # New Content
-ToF1020 driver will use devicetree overlay to be added into the RaspPi.  
-The following YouTube video [Device Tree driver for an I2C Device](https://www.youtube.com/watch?v=GQ1XwFWA2Nw) will be used as a reference.  
-Learning about device trees and working with device tree overlays are very important topics in Advanced Embedded Linux development.  
+ToF1020 driver will use other kernel modules to access I2C.  
+On Advanced Embedded Linux development we've leared how to call kernel modules from user space application.  
+On this final project ToF1020 driver will call i2c_get_adapter, i2c_transfer and i2c_put_adapter.  
 
 # Shared Material
 The [buildroot-assignments-base](https://github.com/cu-ecen-aeld/buildroot-assignments-base) repo will be used as the base line for this project.  
